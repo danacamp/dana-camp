@@ -488,39 +488,64 @@
             display.className = 'text-xs font-bold text-[#C5A059]';
         }
 
-        function openTimeDropdownModal() {
-            const container = document.getElementById('modal-slots-container');
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+ function openTimeDropdownModal() {
+    const container = document.getElementById('modal-slots-container');
+    const courtName = selectedCourt.name;
+    let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
 
-            container.innerHTML = timeSlotsConfig.map(slot => {
-                let isAlreadyBooked = bookings.some(b => {
-                    if (b.courtName !== selectedCourt.name) return false;
-                    if (!b.slots.includes(slot.label)) return false;
-                    if (b.day && b.day.includes(selectedDateStr)) return true;
-                    if (b.rawDate && b.rawDate.startsWith(selectedDateStr)) return true;
-                    return false;
-                });
+    const now = new Date();
+    const todayStr = now.toISOString().split('T')[0];
+    const currentHour = now.getHours();
+    const isToday = (selectedDateStr === todayStr);
 
-                if (isAlreadyBooked) {
-                    return `
-                    <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
-                        <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
-                        <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
-                    </div>`;
+    container.innerHTML = timeSlotsConfig.map(slot => {
+        let isPastTime = false;
+        if (isToday) {
+            if (currentHour >= 12) {
+                if (!slot.isNextDay && slot.sortHour < currentHour) {
+                    isPastTime = true;
                 }
-
-                const isSelected = selectedSlots.includes(slot.label);
-                return `
-                <button type="button" onclick="toggleSlotModal('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
-                    <span class="text-xs font-bold">${slot.label}</span>
-                    <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
-                </button>`;
-            }).join('');
-
-            const modal = document.getElementById('time-dropdown-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            } else {
+                if (!slot.isNextDay || slot.sortHour < currentHour) {
+                    isPastTime = true;
+                }
+            }
         }
+
+        if (isPastTime) {
+            return `
+            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-35 cursor-not-allowed select-none">
+                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                <span class="text-[10px] text-gray-500 font-semibold mt-0.5">انتهى الوقت</span>
+            </div>`;
+        }
+
+        let isAlreadyBooked = bookings.some(b => {
+            if (b.courtName !== courtName) return false;
+            if (!b.slots.includes(slot.label)) return false;
+            if (b.day && b.day.includes(selectedDateStr)) return true;
+            if (b.rawDate && b.rawDate.startsWith(selectedDateStr)) return true;
+            return false;
+        });
+
+        if (isAlreadyBooked) {
+            return `
+            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
+                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
+            </div>`;
+        }
+
+        const isSelected = selectedSlots.includes(slot.label);
+        return `
+        <button type="button" onclick="toggleSlotModal('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
+            <span class="text-xs font-bold">${slot.label}</span>
+            <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
+        </button>`;
+    }).join('');
+
+    document.getElementById('time-dropdown-modal').classList.remove('hidden');
+}
 
         function toggleSlotModal(time) {
             const index = selectedSlots.indexOf(time);
