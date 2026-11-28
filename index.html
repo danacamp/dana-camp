@@ -132,25 +132,43 @@
                     <h3 id="selected-court-title" class="text-xl font-bold text-[#C5A059]">ملعب 1 كرة قدم خماسي</h3>
                     <p class="text-sm text-gray-400 mt-1" id="selected-court-price">السعر: 150 جنيه / ساعة</p>
                 </div>
-<div>
-    <label class="block text-sm font-semibold mb-2">قيمة التحويل الآن</label>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
-            <div class="flex items-center gap-2">
-                <input type="radio" name="pay-mode" value="deposit" checked onchange="updateTotalPrice()">
-                <span class="font-bold text-sm">دفع العربون فقط</span>
-            </div>
-            <span class="text-xs text-gray-400 mr-5">50 جنيه/ساعة عربون، والباقي عند الحضور</span>
-        </label>
-        <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
-            <div class="flex items-center gap-2">
-                <input type="radio" name="pay-mode" value="full" onchange="updateTotalPrice()">
-                <span class="font-bold text-sm">دفع القيمة كاملة</span>
-            </div>
-            <span class="text-xs text-gray-400 mr-5">سداد كامل قيمة الحجز الآن بدون متبقي عند الوصول</span>
-        </label>
-    </div>
-</div>
+
+                <!-- اختيار نوع السداد: القيمة كاملة أو عربون -->
+                <div class="space-y-3 max-w-2xl mx-auto">
+                    <label class="block text-sm font-semibold">قيمة التحويل الآن</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
+                            <div class="flex items-center gap-2">
+                                <input type="radio" name="pay-mode" value="deposit" checked onchange="updateTotalPrice()">
+                                <span class="font-bold text-sm">عربون</span>
+                            </div>
+                            <span class="text-xs text-gray-400 mr-5">50 جنيه/ساعة، والباقي حسب نوع العربون</span>
+                        </label>
+                        <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
+                            <div class="flex items-center gap-2">
+                                <input type="radio" name="pay-mode" value="full" onchange="updateTotalPrice()">
+                                <span class="font-bold text-sm">القيمة كاملة</span>
+                            </div>
+                            <span class="text-xs text-gray-400 mr-5">سداد كامل قيمة الحجز الآن</span>
+                        </label>
+                    </div>
+
+                    <!-- نوع العربون: عربون للحجز (مرة واحدة) أو عربون دائم -->
+                    <div id="deposit-type-box" class="bg-[#141413] p-3 rounded-xl border border-gray-800 space-y-2">
+                        <label class="block text-xs font-semibold text-gray-300">نوع العربون</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="border border-gray-700 p-2.5 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex items-center gap-2 bg-[#1a1a18] select-none">
+                                <input type="radio" name="deposit-type" value="once" checked onchange="updateTotalPrice()">
+                                <span class="text-xs font-bold">عربون للحجز (مرة واحدة)</span>
+                            </label>
+                            <label class="border border-gray-700 p-2.5 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex items-center gap-2 bg-[#1a1a18] select-none">
+                                <input type="radio" name="deposit-type" value="permanent" onchange="updateTotalPrice()">
+                                <span class="text-xs font-bold">عربون دائم</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- أزرار التاريخ والوقت في المنتصف -->
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <div class="w-full sm:w-72">
@@ -197,7 +215,7 @@
                             <span class="text-2xl">🔁</span>
                             <div>
                                 <p class="font-bold text-xs text-white">حجز أسبوعي ثابت</p>
-                                <p class="text-[10px] text-gray-400">عربون دائم يُرحل أسبوعياً</p>
+                                <p class="text-[10px] text-gray-400">تكرار أسبوعي للميعاد</p>
                             </div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
@@ -215,7 +233,7 @@
                         <option value="8">8 أسابيع متتالية (شهرين ثابتين)</option>
                         <option value="12">12 أسبوع (3 شهور ثابتة)</option>
                     </select>
-                    <p class="text-[10px] text-[#C5A059] text-center">💡 يتم تحويل عربون المرة الأولى فقط، وفي كل أسبوع يدفع الفريق قيمة الملعب كاملة ويُرحل العربون حتى نهاية الجدول.</p>
+                    <p class="text-[10px] text-[#C5A059] text-center">💡 في العربون الدائم يُرحّل العربون أسبوعياً، وفي العربون لمرة واحدة يُخصم من المرة الأولى.</p>
                 </div>
 
                 <!-- صندوق الحساب التلقائي -->
@@ -225,11 +243,11 @@
                         <span id="display-single-total" class="font-bold text-white text-sm">0 جنيه</span>
                     </div>
                     <div class="flex justify-between text-gray-300">
-                        <span>عربون الضمان الدائم المطلوب تحويله الآن:</span>
+                        <span>المبلغ المطلوب تحويله الآن:</span>
                         <span id="display-deposit" class="font-bold text-[#C5A059] text-sm">0 جنيه</span>
                     </div>
                     <div class="flex justify-between text-gray-300 border-t border-gray-800 pt-2" id="weekly-details-row">
-                        <span>المبلغ المدفوع عند الوصول أسبوعياً:</span>
+                        <span>المبلغ المتبقي عند الحضور:</span>
                         <span id="display-weekly-pay" class="font-bold text-emerald-400 text-sm">0 جنيه</span>
                     </div>
                 </div>
@@ -247,31 +265,31 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold mb-2">طريقة دفع العربون الدائم</label>
+                        <label class="block text-sm font-semibold mb-2">طريقة التحويل</label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
                                 <div class="flex items-center gap-2">
                                     <input type="radio" name="payment" value="vodafone" checked onchange="togglePaymentDetails()">
                                     <span class="font-bold text-sm">فودافون كاش</span>
                                 </div>
-                                <span class="text-xs text-gray-400 mr-5">تحويل العربون على المحفظة</span>
+                                <span class="text-xs text-gray-400 mr-5">تحويل على المحفظة</span>
                             </label>
                             <label class="border border-gray-700 p-3 rounded-xl cursor-pointer hover:border-[#C5A059] transition flex flex-col gap-1 bg-[#141413] select-none">
                                 <div class="flex items-center gap-2">
                                     <input type="radio" name="payment" value="bank" onchange="togglePaymentDetails()">
                                     <span class="font-bold text-sm">إنستا بي (InstaPay)</span>
                                 </div>
-                                <span class="text-xs text-gray-400 mr-5">تحويل العربون عبر إنستا بي</span>
+                                <span class="text-xs text-gray-400 mr-5">تحويل عبر إنستا بي</span>
                             </label>
                         </div>
                     </div>
 
                     <!-- فودافون كاش -->
                     <div id="vodafone-box" class="bg-[#141413] p-4 rounded-xl border border-gray-700 text-sm space-y-2">
-                        <p class="text-[#C5A059] font-bold">حول مبلغ العربون على رقم فودافون كاش التالي:</p>
+                        <p class="text-[#C5A059] font-bold">حول المبلغ على رقم فودافون كاش التالي:</p>
                         <div class="flex items-center justify-between bg-black/40 p-2 rounded-lg border border-gray-800">
                             <span class="font-mono text-lg tracking-wider text-white">01006896895</span>
-                            <button onclick="navigator.clipboard.writeText('01006896895'); alert('تم نسخ رقم فودافون كاش')" class="text-xs bg-[#C5A059] text-gray-900 font-bold px-3 py-1.5 rounded-md">نسخ الرقم</button>
+                            <button type="button" onclick="navigator.clipboard.writeText('01006896895'); alert('تم نسخ رقم فودافون كاش')" class="text-xs bg-[#C5A059] text-gray-900 font-bold px-3 py-1.5 rounded-md">نسخ الرقم</button>
                         </div>
                     </div>
 
@@ -283,10 +301,10 @@
                             <p class="text-white">رقم الحساب / الهاتف: <span class="text-[#C5A059]">01006896895</span></p>
                             <p class="text-white">اسم الحساب: <span class="text-[#C5A059]">amr</span></p>
                         </div>
-                        <button onclick="navigator.clipboard.writeText('01006896895'); alert('تم نسخ بيانات إنستا بي')" class="text-xs bg-[#C5A059] text-gray-900 font-bold px-3 py-1.5 rounded-md mt-1">نسخ البيانات</button>
+                        <button type="button" onclick="navigator.clipboard.writeText('01006896895'); alert('تم نسخ بيانات إنستا بي')" class="text-xs bg-[#C5A059] text-gray-900 font-bold px-3 py-1.5 rounded-md mt-1">نسخ البيانات</button>
                     </div>
 
-                    <button onclick="confirmBooking()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl transition shadow-lg">تأكيد حجز الفريق الثابت الآن</button>
+                    <button type="button" onclick="confirmBooking()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl transition shadow-lg">تأكيد الحجز الآن</button>
                 </div>
             </div>
         </section>
@@ -298,7 +316,7 @@
         </section>
     </main>
 
-    <!-- نافذة القائمة المنسدلة لاختيار التاريخ (مخفية تماماً) -->
+    <!-- نافذة القائمة المنسدلة لاختيار التاريخ -->
     <div id="date-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-sm w-full p-6 space-y-5 shadow-2xl relative">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
@@ -306,17 +324,17 @@
                     <span class="text-xl">📅</span>
                     <h3 class="text-base font-bold text-[#C5A059]">اختر تاريخ الحجز</h3>
                 </div>
-                <button onclick="closeDateDropdownModal()" class="text-gray-400 hover:text-white font-bold text-lg p-1">✕</button>
+                <button type="button" onclick="closeDateDropdownModal()" class="text-gray-400 hover:text-white font-bold text-lg p-1">✕</button>
             </div>
             <div class="space-y-3">
                 <label class="block text-xs text-gray-400">حدد اليوم المستقبلي للحجز:</label>
                 <input type="date" id="modal-date-picker" class="w-full bg-[#141413] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:border-[#C5A059] focus:outline-none">
             </div>
-            <button onclick="confirmDateSelection()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-3 rounded-xl text-sm transition shadow">تم وتأكيد التاريخ ✓</button>
+            <button type="button" onclick="confirmDateSelection()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-3 rounded-xl text-sm transition shadow">تم وتأكيد التاريخ ✓</button>
         </div>
     </div>
 
-    <!-- نافذة القائمة المنسدلة لاختيار الساعات (مخفية تماماً) -->
+    <!-- نافذة القائمة المنسدلة لاختيار الساعات -->
     <div id="time-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl relative max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
@@ -324,7 +342,7 @@
                     <span class="text-2xl">⏰</span>
                     <h3 class="text-lg font-bold text-[#C5A059]">اختر ساعات السهرة الكروية</h3>
                 </div>
-                <button onclick="closeTimeDropdownModal()" class="text-gray-400 hover:text-white font-bold text-lg p-1">✕</button>
+                <button type="button" onclick="closeTimeDropdownModal()" class="text-gray-400 hover:text-white font-bold text-lg p-1">✕</button>
             </div>
             
             <p class="text-xs text-gray-400">اضغط على الساعات المتاحة لتحديدها (يمكنك اختيار ساعة أو عدة ساعات متتالية):</p>
@@ -332,12 +350,12 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 overflow-y-auto p-1 flex-grow max-h-[50vh]" id="modal-slots-container"></div>
 
             <div class="border-t border-gray-800 pt-3 flex gap-3">
-                <button onclick="closeTimeDropdownModal()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl text-sm transition shadow">تم وتأكيد الاختيار ✓</button>
+                <button type="button" onclick="closeTimeDropdownModal()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl text-sm transition shadow">تم وتأكيد الاختيار ✓</button>
             </div>
         </div>
     </div>
 
-    <!-- نافذة العرض الشهري (مخفية تماماً) -->
+    <!-- نافذة العرض الشهري -->
     <div id="monthly-offer-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
@@ -345,32 +363,32 @@
                     <span class="text-2xl">🏆</span>
                     <h3 class="text-lg font-bold text-[#C5A059]">لوحة شرف الكابتنز (الشهر الحالي)</h3>
                 </div>
-                <button onclick="closeMonthlyOfferModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
+                <button type="button" onclick="closeMonthlyOfferModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
             </div>
             <div class="bg-[#141413] p-4 rounded-xl border border-gray-800 space-y-3">
                 <p class="text-xs text-gray-300 text-center">أكثر الكابتنز نشاطاً وتصدرًا لحجوزات الملاعب هذا الشهر:</p>
                 <div id="modal-top-bookers-list" class="space-y-2 text-sm"></div>
             </div>
-            <button onclick="closeMonthlyOfferModal()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-2.5 rounded-xl text-sm transition shadow">متابعة الحجز واللعب ⚽</button>
+            <button type="button" onclick="closeMonthlyOfferModal()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-2.5 rounded-xl text-sm transition shadow">متابعة الحجز واللعب ⚽</button>
         </div>
     </div>
 
-    <!-- نافذة التذكرة المنبثقة (مخفية تماماً ولا تظهر إلا عند تأكيد الحجز) -->
+    <!-- نافذة التذكرة المنبثقة -->
     <div id="ticket-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative">
+        <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl relative flex flex-col">
             <div class="bg-[#C5A059]/10 border border-[#C5A059]/40 rounded-xl p-2.5 text-center flex items-center justify-between px-4">
-                <span class="text-xs text-gray-300">مهلة تأكيد تحويل العربون:</span>
+                <span class="text-xs text-gray-300">مهلة تأكيد التحويل:</span>
                 <span id="countdown-timer" class="font-mono font-black text-[#C5A059] text-base tracking-widest">10:00</span>
             </div>
             <div class="text-center space-y-1">
-                <div class="w-14 h-14 bg-[#C5A059]/20 text-[#C5A059] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-                <h3 class="text-xl font-extrabold text-white">تم تثبيت جدول الحجز الأسبوعي بنجاح!</h3>
-                <p class="text-xs text-gray-400">تم حجز المواعيد في الأسابيع التالية وتثبيتها في النظام</p>
+                <div class="w-12 h-12 bg-[#C5A059]/20 text-[#C5A059] rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+                <h3 class="text-lg font-extrabold text-white">تم تسجيل طلب الحجز بنجاح!</h3>
+                <p class="text-xs text-gray-400">يرجى إتمام التحويل وإرسال التذكرة للإدارة للتأكيد</p>
             </div>
-            <div id="ticket-content" class="bg-[#141413] border border-gray-800 p-4 rounded-xl space-y-3 font-mono text-sm"></div>
-            <div class="flex gap-3">
-                <a id="whatsapp-share-btn" href="#" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition text-center text-sm flex items-center justify-center gap-2">إرسال للإدارة واتساب 💬</a>
-                <button onclick="closeTicketModal()" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 rounded-xl transition text-sm">إغلاق</button>
+            <div id="ticket-content" class="bg-[#141413] border border-gray-800 p-3 rounded-xl space-y-2 font-mono text-xs"></div>
+            <div class="flex gap-2 pt-2 border-t border-gray-800 sticky bottom-0 bg-[#1a1a18] pb-1">
+                <a id="whatsapp-share-btn" href="#" target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition text-center text-xs flex items-center justify-center gap-1">إرسال للإدارة واتساب 💬</a>
+                <button type="button" onclick="closeTicketModal()" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-2.5 rounded-xl transition text-xs">إغلاق</button>
             </div>
         </div>
     </div>
@@ -381,7 +399,7 @@
         <p class="text-[#C5A059] font-semibold">تصميم وتطوير: م. عمرو الغول</p>
     </footer>
 
-    <!-- سكربت التشغيل والتعديل -->
+    <!-- سكربت التشغيل -->
     <script>
         const courts = [
             { id: 1, name: "ملعب 1 كرة قدم خماسي", price: 150, desc: "عشب صناعي عالي الجودة وإضاءة ليلية متميزة", img: "⚽" },
@@ -417,7 +435,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const hBall = document.getElementById('header-ball');
-            if(hBall) {
+            if (hBall) {
                 setTimeout(() => {
                     hBall.classList.remove('header-animated-ball');
                     hBall.classList.add('header-resting-ball');
@@ -433,7 +451,7 @@
 
         function renderCourts() {
             const container = document.getElementById('courts-container');
-            if(!container) return;
+            if (!container) return;
             container.innerHTML = courts.map(c => {
                 const count = c.comingSoon ? 0 : getCourtBookingCount(c.name);
                 return `
@@ -452,11 +470,12 @@
                         </div>
                         ${c.comingSoon ? 
                             `<a href="admin.html" class="bg-amber-500/20 hover:bg-amber-500 hover:text-gray-900 text-amber-300 px-4 py-2 rounded-xl text-xs font-bold transition">سجل اهتمامك</a>` :
-                            `<button onclick="selectCourt(${c.id})" class="bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 px-4 py-2 rounded-xl text-xs font-black transition">اختر الملعب</button>`
+                            `<button type="button" onclick="selectCourt(${c.id})" class="bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 px-4 py-2 rounded-xl text-xs font-black transition">اختر الملعب</button>`
                         }
                     </div>
                 </div>
-            `}).join('');
+            `;
+            }).join('');
         }
 
         function selectCourt(id) {
@@ -491,7 +510,7 @@
 
         function confirmDateSelection() {
             const val = document.getElementById('modal-date-picker').value;
-            if(!val) { alert('يرجى اختيار التاريخ'); return; }
+            if (!val) { alert('يرجى اختيار التاريخ'); return; }
             selectedDateStr = val;
             selectedSlots = [];
             updateDateDisplay();
@@ -506,64 +525,68 @@
             display.className = 'text-xs font-bold text-[#C5A059]';
         }
 
- function openTimeDropdownModal() {
-    const container = document.getElementById('modal-slots-container');
-    const courtName = selectedCourt.name;
-    let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+        function openTimeDropdownModal() {
+            const container = document.getElementById('modal-slots-container');
+            const courtName = selectedCourt.name;
+            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
 
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
-    const currentHour = now.getHours();
-    const isToday = (selectedDateStr === todayStr);
+            const now = new Date();
+            const todayStr = now.toISOString().split('T')[0];
+            const currentHour = now.getHours();
+            const nowMinutes = now.getMinutes();
+            const isToday = (selectedDateStr === todayStr);
 
-    container.innerHTML = timeSlotsConfig.map(slot => {
-        let isPastTime = false;
-        if (isToday) {
-            if (currentHour >= 12) {
-                if (!slot.isNextDay && slot.sortHour < currentHour) {
-                    isPastTime = true;
+            container.innerHTML = timeSlotsConfig.map(slot => {
+                let isPastTime = false;
+                if (isToday) {
+                    const slotElapsed = (slot.sortHour < currentHour) || (slot.sortHour === currentHour && nowMinutes > 45);
+                    if (currentHour >= 12) {
+                        if (!slot.isNextDay && slotElapsed) {
+                            isPastTime = true;
+                        }
+                    } else {
+                        if (!slot.isNextDay || slotElapsed) {
+                            isPastTime = true;
+                        }
+                    }
                 }
-            } else {
-                if (!slot.isNextDay || slot.sortHour < currentHour) {
-                    isPastTime = true;
+
+                if (isPastTime) {
+                    return `
+                    <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-35 cursor-not-allowed select-none">
+                        <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                        <span class="text-[10px] text-gray-500 font-semibold mt-0.5">انتهى الوقت</span>
+                    </div>`;
                 }
-            }
+
+                let isAlreadyBooked = bookings.some(b => {
+                    if (b.courtName !== courtName) return false;
+                    if (!b.slots.includes(slot.label)) return false;
+                    if (b.day && b.day.includes(selectedDateStr)) return true;
+                    if (b.rawDate && b.rawDate.startsWith(selectedDateStr)) return true;
+                    return false;
+                });
+
+                if (isAlreadyBooked) {
+                    return `
+                    <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
+                        <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                        <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
+                    </div>`;
+                }
+
+                const isSelected = selectedSlots.includes(slot.label);
+                return `
+                <button type="button" onclick="toggleSlotModal('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
+                    <span class="text-xs font-bold">${slot.label}</span>
+                    <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
+                </button>`;
+            }).join('');
+
+            const modal = document.getElementById('time-dropdown-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
-
-        if (isPastTime) {
-            return `
-            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-35 cursor-not-allowed select-none">
-                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
-                <span class="text-[10px] text-gray-500 font-semibold mt-0.5">انتهى الوقت</span>
-            </div>`;
-        }
-
-        let isAlreadyBooked = bookings.some(b => {
-            if (b.courtName !== courtName) return false;
-            if (!b.slots.includes(slot.label)) return false;
-            if (b.day && b.day.includes(selectedDateStr)) return true;
-            if (b.rawDate && b.rawDate.startsWith(selectedDateStr)) return true;
-            return false;
-        });
-
-        if (isAlreadyBooked) {
-            return `
-            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
-                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
-                <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
-            </div>`;
-        }
-
-        const isSelected = selectedSlots.includes(slot.label);
-        return `
-        <button type="button" onclick="toggleSlotModal('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
-            <span class="text-xs font-bold">${slot.label}</span>
-            <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
-        </button>`;
-    }).join('');
-
-    document.getElementById('time-dropdown-modal').classList.remove('hidden');
-}
 
         function toggleSlotModal(time) {
             const index = selectedSlots.indexOf(time);
@@ -597,119 +620,70 @@
             updateTotalPrice();
         }
 
-       function updateTotalPrice() {
-    if (!selectedCourt) return;
-    const hoursCount = selectedSlots.length;
-    const includeBall = document.getElementById('include-ball').checked;
-    const isWeeklyRepeat = document.getElementById('repeat-weekly-check').checked;
-    const payMode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'deposit';
+        function getPaymentCalculation() {
+            const hoursCount = selectedSlots.length;
+            const includeBall = document.getElementById('include-ball').checked;
+            const isWeeklyRepeat = document.getElementById('repeat-weekly-check').checked;
+            const weeksCount = isWeeklyRepeat ? parseInt(document.getElementById('repeat-weeks-count').value) : 1;
+            const payMode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'deposit';
+            const depositType = document.querySelector('input[name="deposit-type"]:checked')?.value || 'once';
 
-    const singleTotal = (hoursCount * selectedCourt.price) + (includeBall ? (hoursCount * 30) : 0);
-    const depositAmount = hoursCount * 50;
+            const singleTotal = (hoursCount * selectedCourt.price) + (includeBall ? (hoursCount * 30) : 0);
+            const depositBase = hoursCount * 50;
 
-    let amountDueNow = depositAmount;
-    let remainingAtArrival = Math.max(singleTotal - depositAmount, 0);
+            let paidNow = depositBase;
+            let remaining = Math.max(singleTotal - depositBase, 0);
+            let paymentLabel = 'عربون للحجز (مرة واحدة)';
 
-    if (payMode === 'full') {
-        amountDueNow = isWeeklyRepeat ? (singleTotal + depositAmount) : singleTotal;
-        remainingAtArrival = 0;
-    }
+            if (payMode === 'full') {
+                paymentLabel = 'القيمة كاملة';
+                paidNow = isWeeklyRepeat ? (singleTotal * weeksCount) : singleTotal;
+                remaining = 0;
+            } else if (depositType === 'permanent') {
+                paymentLabel = 'عربون دائم';
+                paidNow = depositBase;
+                remaining = isWeeklyRepeat ? singleTotal : Math.max(singleTotal - depositBase, 0);
+            } else {
+                paymentLabel = 'عربون للحجز (مرة واحدة)';
+                paidNow = depositBase;
+                remaining = Math.max(singleTotal - depositBase, 0);
+            }
 
-    document.getElementById('display-single-total').innerText = singleTotal + ' جنيه';
-    document.getElementById('display-deposit').innerText = amountDueNow + (payMode === 'full' ? ' جنيه (القيمة كاملة)' : ' جنيه (عربون دائم للجدول الثابت)');
+            return {
+                hoursCount,
+                includeBall,
+                isWeeklyRepeat,
+                weeksCount,
+                payMode,
+                depositType,
+                paymentLabel,
+                singleTotal,
+                depositBase,
+                paidNow,
+                remaining
+            };
+        }
 
-    if (isWeeklyRepeat) {
-        document.getElementById('display-weekly-pay').innerText = (payMode === 'full' ? '0 جنيه (تم سداد الأسبوع الأول بالكامل)' : singleTotal + ' جنيه (تدفع أسبوعياً ويُرحل العربون)');
-    } else {
-        document.getElementById('display-weekly-pay').innerText = remainingAtArrival + ' جنيه';
-    }
-}
+        function updateTotalPrice() {
+            if (!selectedCourt) return;
+            const depositBox = document.getElementById('deposit-type-box');
+            const payMode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'deposit';
+            if (depositBox) {
+                depositBox.classList.toggle('hidden', payMode === 'full');
+            }
 
-function confirmBooking() {
-    const name = document.getElementById('user-name').value.trim();
-    const phone = document.getElementById('user-phone').value.trim();
-    const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-    const payMode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'deposit';
+            const calc = getPaymentCalculation();
+            document.getElementById('display-single-total').innerText = calc.singleTotal + ' جنيه';
+            document.getElementById('display-deposit').innerText = `${calc.paidNow} جنيه (${calc.paymentLabel})`;
 
-    if (!name || !phone) { alert('يرجى إدخال اسم الكابتن ورقم الهاتف'); return; }
-    if (selectedSlots.length === 0) { alert('يرجى اختيار ساعة واحدة على الأقل'); return; }
-    if (!selectedDateStr) { alert('يرجى اختيار تاريخ الحجز'); return; }
-
-    const hoursCount = selectedSlots.length;
-    const includeBall = document.getElementById('include-ball').checked;
-    const isWeeklyRepeat = document.getElementById('repeat-weekly-check').checked;
-    const weeksCount = isWeeklyRepeat ? parseInt(document.getElementById('repeat-weeks-count').value) : 1;
-
-    const singleTotal = (hoursCount * selectedCourt.price) + (includeBall ? (hoursCount * 30) : 0);
-    const deposit = hoursCount * 50;
-    const paidNow = payMode === 'full' ? (isWeeklyRepeat ? (singleTotal + deposit) : singleTotal) : deposit;
-    const remaining = isWeeklyRepeat ? (payMode === 'full' ? 0 : singleTotal) : Math.max(singleTotal - deposit, 0);
-
-    const baseBookingId = 'DC-' + Math.floor(100000 + Math.random() * 900000);
-    let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
-    let baseDate = new Date(selectedDateStr);
-    const daysNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-
-    for (let i = 0; i < weeksCount; i++) {
-        let currentWeekDate = new Date(baseDate);
-        currentWeekDate.setDate(baseDate.getDate() + (i * 7));
-        let dateStr = currentWeekDate.toISOString().split('T')[0];
-        let dayNameText = daysNames[currentWeekDate.getDay()];
-
-        bookings.push({
-            bookingId: baseBookingId + (i > 0 ? `-W${i+1}` : ''),
-            courtName: selectedCourt.name,
-            day: dayNameText + ' (' + dateStr + ')',
-            slots: selectedSlots.join(', '),
-            name,
-            phone,
-            includeBall: includeBall ? 'نعم (+30ج/س)' : 'بدون كرة',
-            paymentMethod: paymentMethod === 'vodafone' ? 'فودافون كاش (01006896895)' : 'إنستا بي (01006896895 - amr)',
-            payModeLabel: payMode === 'full' ? 'القيمة كاملة' : 'عربون فقط',
-            total: singleTotal,
-            deposit: (i === 0 ? paidNow : 0),
-            remaining: (i === 0 ? remaining : singleTotal),
-            isWeekly: isWeeklyRepeat ? `فريق ثابت (${weeksCount} أسابيع)` : 'حجز عادي',
-            status: 'قيد المراجعة',
-            createdAt: new Date().toLocaleString(),
-            rawDate: currentWeekDate.toISOString()
-        });
-    }
-
-    localStorage.setItem('dana_camp_bookings', JSON.stringify(bookings));
-    renderCourts();
-    showTicket({
-        bookingId: baseBookingId,
-        courtName: selectedCourt.name,
-        day: selectedDateStr + (isWeeklyRepeat ? ' (+ الأسابيع التالية)' : ''),
-        slots: selectedSlots.join(', '),
-        name,
-        phone,
-        payModeLabel: payMode === 'full' ? 'القيمة كاملة' : 'عربون فقط',
-        paidNow,
-        remaining,
-        total: singleTotal,
-        isWeekly: isWeeklyRepeat ? `فريق ثابت (${weeksCount} أسابيع متتالية)` : 'حجز عادي'
-    });
-}
-
-function showTicket(data) {
-    document.getElementById('ticket-content').innerHTML = `
-        <div>📌 رقم الحجز الأساسي: <b>#${data.bookingId}</b></div>
-        <div>🏟️ الملعب: <b>${data.courtName}</b></div>
-        <div>📅 الموعد: <b>${data.day} (${data.slots})</b></div>
-        <div>🔁 النوع: <b class="text-[#C5A059]">${data.isWeekly}</b></div>
-        <div>👤 الكابتن: <b>${data.name} (${data.phone})</b></div>
-        <div>💳 نظام السداد المختار: <b class="text-[#C5A059]">${data.payModeLabel}</b></div>
-        <div>💰 المطلوب تحويله الآن: <b class="text-[#C5A059]">${data.paidNow} جنيه</b></div>
-        <div>💵 المتبقي عند الحضور: <b class="text-emerald-400">${data.remaining} جنيه</b></div>
-        <div>🟢 الحالة: <span class="text-amber-400">بانتظار تأكيد الإدارة</span></div>
-    `;
-    const waText = `مرحباً دانه كامب، حجز جديد:%0A- رقم الحجز: ${data.bookingId}%0A- الملعب: ${data.courtName}%0A- الموعد: ${data.day} (${data.slots})%0A- النوع: ${data.isWeekly}%0A- الكابتن: ${data.name}%0A- نظام السداد: ${data.payModeLabel}%0A- المطلوب تحويله الآن: ${data.paidNow}ج%0A- المتبقي عند الحضور: ${data.remaining}ج`;
-    document.getElementById('whatsapp-share-btn').href = `https://wa.me/201006896895?text=${waText}`;
-    document.getElementById('ticket-modal').classList.remove('hidden');
-    startCountdown(10 * 60);
-}
+            if (calc.isWeeklyRepeat && calc.payMode === 'deposit' && calc.depositType === 'permanent') {
+                document.getElementById('display-weekly-pay').innerText = `${calc.singleTotal} جنيه (أسبوعياً مع ترحيل العربون الدائم)`;
+            } else if (calc.isWeeklyRepeat && calc.payMode === 'deposit' && calc.depositType === 'once') {
+                document.getElementById('display-weekly-pay').innerText = `${calc.remaining} جنيه للأسبوع الأول + ${calc.singleTotal} جنيه لكل أسبوع تالٍ`;
+            } else {
+                document.getElementById('display-weekly-pay').innerText = calc.remaining + ' جنيه';
+            }
+        }
 
         function togglePaymentDetails() {
             const val = document.querySelector('input[name="payment"]:checked').value;
@@ -729,63 +703,76 @@ function showTicket(data) {
             const name = document.getElementById('user-name').value.trim();
             const phone = document.getElementById('user-phone').value.trim();
             const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-            
+
             if (!name || !phone) { alert('يرجى إدخال اسم الكابتن ورقم الهاتف'); return; }
             if (selectedSlots.length === 0) { alert('يرجى اختيار ساعة واحدة على الأقل'); return; }
             if (!selectedDateStr) { alert('يرجى اختيار تاريخ الحجز'); return; }
 
-            const hoursCount = selectedSlots.length;
-            const includeBall = document.getElementById('include-ball').checked;
-            const isWeeklyRepeat = document.getElementById('repeat-weekly-check').checked;
-            const weeksCount = isWeeklyRepeat ? parseInt(document.getElementById('repeat-weeks-count').value) : 1;
-
-            const singleTotal = (hoursCount * selectedCourt.price) + (includeBall ? (hoursCount * 30) : 0);
-            const deposit = hoursCount * 50;
+            const calc = getPaymentCalculation();
             const baseBookingId = 'DC-' + Math.floor(100000 + Math.random() * 900000);
-            
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
-            let baseDate = new Date(selectedDateStr);
 
-            for (let i = 0; i < weeksCount; i++) {
+            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+            const [y, m, d] = selectedDateStr.split('-').map(Number);
+            let baseDate = new Date(y, m - 1, d, 12, 0, 0);
+            const daysNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+            for (let i = 0; i < calc.weeksCount; i++) {
                 let currentWeekDate = new Date(baseDate);
                 currentWeekDate.setDate(baseDate.getDate() + (i * 7));
                 let dateStr = currentWeekDate.toISOString().split('T')[0];
-                
-                const daysNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
                 let dayNameText = daysNames[currentWeekDate.getDay()];
 
-                let weeklyBookingData = {
-                    bookingId: baseBookingId + (i > 0 ? `-W${i+1}` : ''),
+                let weekPaid = 0;
+                let weekRemaining = calc.singleTotal;
+
+                if (calc.payMode === 'full') {
+                    weekPaid = calc.singleTotal;
+                    weekRemaining = 0;
+                } else if (i === 0) {
+                    weekPaid = calc.depositBase;
+                    weekRemaining = Math.max(calc.singleTotal - calc.depositBase, 0);
+                } else if (calc.depositType === 'permanent') {
+                    weekPaid = 0;
+                    weekRemaining = calc.singleTotal;
+                } else {
+                    weekPaid = 0;
+                    weekRemaining = calc.singleTotal;
+                }
+
+                bookings.push({
+                    bookingId: baseBookingId + (i > 0 ? `-W${i + 1}` : ''),
                     courtName: selectedCourt.name,
                     day: dayNameText + ' (' + dateStr + ')',
                     slots: selectedSlots.join(', '),
                     name,
                     phone,
-                    includeBall: includeBall ? 'نعم (+30ج/س)' : 'بدون كرة',
+                    includeBall: calc.includeBall ? 'نعم (+30ج/س)' : 'بدون كرة',
                     paymentMethod: paymentMethod === 'vodafone' ? 'فودافون كاش (01006896895)' : 'إنستا بي (01006896895 - amr)',
-                    total: singleTotal,
-                    deposit: (i === 0 ? deposit : 0),
-                    isWeekly: isWeeklyRepeat ? `فريق ثابت (${weeksCount} أسابيع)` : 'حجز عادي',
+                    paymentLabel: calc.paymentLabel,
+                    total: calc.singleTotal,
+                    deposit: weekPaid,
+                    remaining: weekRemaining,
+                    isWeekly: calc.isWeeklyRepeat ? `فريق ثابت (${calc.weeksCount} أسابيع)` : 'حجز عادي',
                     status: 'قيد المراجعة',
                     createdAt: new Date().toLocaleString(),
                     rawDate: currentWeekDate.toISOString()
-                };
-                bookings.push(weeklyBookingData);
+                });
             }
 
             localStorage.setItem('dana_camp_bookings', JSON.stringify(bookings));
-
             renderCourts();
             showTicket({
                 bookingId: baseBookingId,
                 courtName: selectedCourt.name,
-                day: selectedDateStr + ' (+ الأسابيع التالية)',
+                day: selectedDateStr + (calc.isWeeklyRepeat ? ' (+ الأسابيع التالية)' : ''),
                 slots: selectedSlots.join(', '),
                 name,
                 phone,
-                deposit,
-                total: singleTotal,
-                isWeekly: isWeeklyRepeat ? `فريق ثابت (${weeksCount} أسابيع متتالية)` : 'حجز عادي'
+                paymentLabel: calc.paymentLabel,
+                paidNow: calc.paidNow,
+                remaining: calc.remaining,
+                total: calc.singleTotal,
+                isWeekly: calc.isWeeklyRepeat ? `فريق ثابت (${calc.weeksCount} أسابيع متتالية)` : 'حجز عادي'
             });
         }
 
@@ -793,16 +780,17 @@ function showTicket(data) {
             document.getElementById('ticket-content').innerHTML = `
                 <div>📌 رقم الحجز الأساسي: <b>#${data.bookingId}</b></div>
                 <div>🏟️ الملعب: <b>${data.courtName}</b></div>
-                <div>📅 الموعد الثابت: <b>${data.day} (${data.slots})</b></div>
+                <div>📅 الموعد: <b>${data.day} (${data.slots})</b></div>
                 <div>🔁 النوع: <b class="text-[#C5A059]">${data.isWeekly}</b></div>
                 <div>👤 الكابتن: <b>${data.name} (${data.phone})</b></div>
-                <div>💰 العربون الدائم المطلوب تحويله: <b class="text-[#C5A059]">${data.deposit} جنيه</b></div>
-                <div>💵 قيمة كل أسبوع عند الحضور: <b class="text-emerald-400">${data.total} جنيه</b></div>
+                <div>💳 نظام السداد: <b class="text-[#C5A059]">${data.paymentLabel}</b></div>
+                <div>💰 المطلوب تحويله الآن: <b class="text-[#C5A059]">${data.paidNow} جنيه</b></div>
+                <div>💵 المتبقي عند الحضور: <b class="text-emerald-400">${data.remaining} جنيه</b></div>
                 <div>🟢 الحالة: <span class="text-amber-400">بانتظار تأكيد الإدارة</span></div>
             `;
-            const waText = `مرحباً دانه كامب، حجز فريق ثابت جديد:%0A- رقم الحجز: ${data.bookingId}%0A- الملعب: ${data.courtName}%0A- الموعد: ${data.day} (${data.slots})%0A- النوع: ${data.isWeekly}%0A- الكابتن: ${data.name}%0A- العربون الدائم: ${data.deposit}ج`;
+            const waText = `مرحباً دانه كامب، حجز جديد:%0A- رقم الحجز: ${data.bookingId}%0A- الملعب: ${data.courtName}%0A- الموعد: ${data.day} (${data.slots})%0A- النوع: ${data.isWeekly}%0A- الكابتن: ${data.name}%0A- نظام السداد: ${data.paymentLabel}%0A- المطلوب تحويله الآن: ${data.paidNow}ج%0A- المتبقي عند الحضور: ${data.remaining}ج`;
             document.getElementById('whatsapp-share-btn').href = `https://wa.me/201006896895?text=${waText}`;
-            
+
             const modal = document.getElementById('ticket-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -842,11 +830,11 @@ function showTicket(data) {
                 container.innerHTML = `<p class="text-gray-500 text-center py-8">لا توجد حجوزات مسجلة حالياً.</p>`;
                 return;
             }
-            container.innerHTML = bookings.reverse().map(b => {
-                let statusBadge = b.status === 'مؤكد' 
-                    ? '<span class="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded text-xs font-bold">✓ مؤكد</span>' 
+            container.innerHTML = bookings.slice().reverse().map(b => {
+                let statusBadge = b.status === 'مؤكد'
+                    ? '<span class="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded text-xs font-bold">✓ مؤكد</span>'
                     : '<span class="bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded text-xs font-bold">⏳ قيد المراجعة</span>';
-                
+
                 return `
                 <div class="bg-[#1a1a18] border border-gray-800 p-5 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div class="space-y-1">
@@ -856,22 +844,23 @@ function showTicket(data) {
                             ${statusBadge}
                         </div>
                         <p class="text-xs text-gray-400">📅 ${b.day} ⟵ الساعات: ${b.slots}</p>
-                        <p class="text-xs text-amber-400 font-semibold">🔁 ${b.isWeekly || 'حجز عادي'}</p>
+                        <p class="text-xs text-amber-400 font-semibold">🔁 ${b.isWeekly || 'حجز عادي'} • ${b.paymentLabel || ''}</p>
                         <p class="text-xs text-gray-400">👤 الكابتن: ${b.name} (${b.phone})</p>
                     </div>
                     <div class="text-left">
-                        <p class="text-xs text-gray-400">قيمة الأسبوع: <span class="text-[#C5A059] font-bold">${b.total}ج</span></p>
-                        <p class="text-xs text-emerald-400">عربون: ${b.deposit}ج</p>
+                        <p class="text-xs text-gray-400">قيمة المرة: <span class="text-[#C5A059] font-bold">${b.total}ج</span></p>
+                        <p class="text-xs text-emerald-400">مدفوع/عربون: ${b.deposit}ج</p>
                     </div>
                 </div>
-            `}).join('');
+            `;
+            }).join('');
         }
 
         function openMonthlyOfferModal() {
             const modal = document.getElementById('monthly-offer-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            
+
             let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
             let bookerCounts = {};
             bookings.forEach(b => {
