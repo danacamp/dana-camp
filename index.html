@@ -87,8 +87,8 @@
             </div>
 
             <nav class="flex gap-2 bg-[#141413] p-1.5 rounded-xl border border-gray-800">
-                <button onclick="switchTab('book')" id="btn-book" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-[#C5A059] text-gray-900 shadow">احجز ملعبك</button>
-                <button onclick="switchTab('my-bookings')" id="btn-my-bookings" class="px-4 py-2 rounded-lg text-sm font-bold transition text-gray-300 hover:text-white">حجوزات الكابتن</button>
+                <button type="button" onclick="switchTab('book')" id="btn-book" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-[#C5A059] text-gray-900 shadow">احجز ملعبك</button>
+                <button type="button" onclick="switchTab('my-bookings')" id="btn-my-bookings" class="px-4 py-2 rounded-lg text-sm font-bold transition text-gray-300 hover:text-white">حجوزات الكابتن</button>
                 <a href="admin.html" class="px-4 py-2 rounded-lg text-sm font-bold transition text-[#C5A059] hover:bg-[#C5A059]/10 flex items-center">لوحة الإدارة ⚙️</a>
             </nav>
         </div>
@@ -119,7 +119,7 @@
                         <p class="text-xs text-gray-300 mt-0.5">احجز معنا 4 مرات خلال الشهر، واحصل على الحجز الخامس مجاناً بالكامل + مفاجأة خاصة لأكثر الكابتنز نشاطاً!</p>
                     </div>
                 </div>
-                <button onclick="openMonthlyOfferModal()" class="bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black text-xs px-5 py-2.5 rounded-xl whitespace-nowrap shadow transition flex items-center gap-2">
+                <button type="button" onclick="openMonthlyOfferModal()" class="bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black text-xs px-5 py-2.5 rounded-xl whitespace-nowrap shadow transition flex items-center gap-2">
                     <span>🏆</span> عرض شهري
                 </button>
             </div>
@@ -439,6 +439,13 @@
             { label: "05:00 ص - 06:00 ص", sortHour: 5, isNextDay: true }
         ];
 
+        function getLocalDateStr(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const hBall = document.getElementById('header-ball');
             if (hBall) {
@@ -492,10 +499,11 @@
             document.getElementById('booking-section').classList.remove('hidden');
             document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
             
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = getLocalDateStr();
             selectedDateStr = todayStr;
-            document.getElementById('modal-date-picker').value = todayStr;
-            document.getElementById('modal-date-picker').min = todayStr;
+            const datePicker = document.getElementById('modal-date-picker');
+            datePicker.value = todayStr;
+            datePicker.min = todayStr;
 
             updateDateDisplay();
             updateTimeDisplay();
@@ -516,7 +524,12 @@
 
         function confirmDateSelection() {
             const val = document.getElementById('modal-date-picker').value;
+            const todayStr = getLocalDateStr();
             if (!val) { alert('يرجى اختيار التاريخ'); return; }
+            if (val < todayStr) {
+                alert('لا يمكن اختيار تاريخ سابق لليوم الحالي');
+                return;
+            }
             selectedDateStr = val;
             selectedSlots = [];
             updateDateDisplay();
@@ -537,7 +550,7 @@
             let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
 
             const now = new Date();
-            const todayStr = now.toISOString().split('T')[0];
+            const todayStr = getLocalDateStr(now);
             const currentHour = now.getHours();
             const nowMinutes = now.getMinutes();
             const isToday = (selectedDateStr === todayStr);
@@ -567,7 +580,7 @@
 
                 let isAlreadyBooked = bookings.some(b => {
                     if (b.courtName !== courtName) return false;
-                    if (!b.slots.includes(slot.label)) return false;
+                    if (!String(b.slots || '').includes(slot.label)) return false;
                     if (b.day && b.day.includes(selectedDateStr)) return true;
                     if (b.rawDate && b.rawDate.startsWith(selectedDateStr)) return true;
                     return false;
@@ -725,7 +738,7 @@
             for (let i = 0; i < calc.weeksCount; i++) {
                 let currentWeekDate = new Date(baseDate);
                 currentWeekDate.setDate(baseDate.getDate() + (i * 7));
-                let dateStr = currentWeekDate.toISOString().split('T')[0];
+                let dateStr = getLocalDateStr(currentWeekDate);
                 let dayNameText = daysNames[currentWeekDate.getDay()];
 
                 let weekPaid = 0;
