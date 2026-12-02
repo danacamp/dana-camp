@@ -89,7 +89,7 @@
         </div>
     </div>
 
-    <!-- نافذة إضافة حجز يدوي (محدثة بالقوائم المنسدلة) -->
+    <!-- نافذة إضافة حجز يدوي (محدثة بالقوائم المنسدلة ومتمركزة في المنتصف) -->
     <div id="manual-booking-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <h3 class="text-lg font-bold text-[#C5A059]">تسجيل حجز يدوي مباشر</h3>
@@ -147,7 +147,7 @@
     </div>
 
     <!-- نافذة منسدلة اختيار التاريخ للأدمن -->
-    <div id="admin-date-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
+    <div id="admin-date-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-[#C5A059]">اختر تاريخ الحجز المباشر</h3>
@@ -159,7 +159,7 @@
     </div>
 
     <!-- نافذة منسدلة اختيار الوقت للأدمن -->
-    <div id="admin-time-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
+    <div id="admin-time-dropdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[70] hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
                 <h3 class="text-lg font-bold text-[#C5A059]">اختر ساعات السهرة الكروية</h3>
@@ -295,19 +295,27 @@
         function openManualBookingModal() {
             adminSelectedSlots = [];
             updateAdminTimeDisplay();
-            document.getElementById('manual-booking-modal').classList.remove('hidden');
+            const modal = document.getElementById('manual-booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeManualBookingModal() {
-            document.getElementById('manual-booking-modal').classList.add('hidden');
+            const modal = document.getElementById('manual-booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function openAdminDateModal() {
-            document.getElementById('admin-date-dropdown-modal').classList.remove('hidden');
+            const modal = document.getElementById('admin-date-dropdown-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeAdminDateModal() {
-            document.getElementById('admin-date-dropdown-modal').classList.add('hidden');
+            const modal = document.getElementById('admin-date-dropdown-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function confirmAdminDateSelection() {
@@ -385,7 +393,9 @@
                 </button>`;
             }).join('');
 
-            document.getElementById('admin-time-dropdown-modal').classList.remove('hidden');
+            const modal = document.getElementById('admin-time-dropdown-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function toggleAdminSlot(time) {
@@ -397,7 +407,9 @@
         }
 
         function closeAdminTimeModal() {
-            document.getElementById('admin-time-dropdown-modal').classList.add('hidden');
+            const modal = document.getElementById('admin-time-dropdown-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function updateAdminTimeDisplay() {
