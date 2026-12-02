@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "https://wyykefwvlsjgokjqfzhj.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_0nIkpw8Xdi0-FDu1vgBdBA_GQIQNQeo";
@@ -510,7 +510,7 @@
                 cachedBookings = remoteBookings;
                 return cachedBookings;
             } catch (err) {
-                console.warn('تعذر جلب الحجوزات من Supabase، سيتم استخدام النسخة المحلية:', err.message);
+                console.error('Supabase fetch error:', err);
                 cachedBookings = localBookings;
                 return cachedBookings;
             }
@@ -863,7 +863,7 @@
                     if (error) throw error;
                     savedRemotely = true;
                 } catch (err) {
-                    console.warn('تعذر الحفظ في Supabase، سيتم الحفظ محلياً:', err.message);
+                    console.error('Supabase insert error:', err);
                 }
             }
 
