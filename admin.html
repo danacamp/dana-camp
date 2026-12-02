@@ -26,7 +26,7 @@
             <p class="text-xs text-gray-400">يرجى إدخال كلمة المرور للوصول للإدارة</p>
         </div>
         <input type="password" id="admin-pin-input" placeholder="كلمة المرور" class="w-full bg-[#141413] border border-gray-700 rounded-xl px-4 py-3 text-sm focus:border-[#C5A059] focus:outline-none text-white">
-        <button onclick="verifyAdmin()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-3 rounded-xl text-sm transition shadow">دخول لوحة التحكم ⚙️</button>
+        <button type="button" onclick="verifyAdmin()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-3 rounded-xl text-sm transition shadow">دخول لوحة التحكم ⚙️</button>
         <a href="index.html" class="block text-center text-xs text-gray-400 hover:text-white pt-2">⟵ العودة لموقع الحجز الرئيسي</a>
     </div>
 
@@ -38,8 +38,8 @@
                 <p class="text-xs text-gray-400">إدارة الحجوزات ومهتمي ملعب البادل</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <button onclick="openManualBookingModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition">➕ حجز يدوي مباشر</button>
-                <button onclick="exportBookingsToCSV()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition">📥 تصدير إكسل (CSV)</button>
+                <button type="button" onclick="openManualBookingModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition">➕ حجز يدوي مباشر</button>
+                <button type="button" onclick="exportBookingsToCSV()" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition">📥 تصدير إكسل (CSV)</button>
                 <a href="index.html" class="bg-gray-800 hover:bg-gray-700 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center">🏠 الموقع الرئيسي</a>
             </div>
         </div>
@@ -90,7 +90,7 @@
     </div>
 
     <!-- نافذة إضافة حجز يدوي (محدثة بالقوائم المنسدلة) -->
-    <div id="manual-booking-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div id="manual-booking-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <h3 class="text-lg font-bold text-[#C5A059]">تسجيل حجز يدوي مباشر</h3>
             <div class="space-y-3 text-sm">
@@ -140,8 +140,8 @@
                 </div>
             </div>
             <div class="flex gap-2 pt-2">
-                <button onclick="saveManualBooking()" class="flex-1 bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-2.5 rounded-xl text-sm transition">حفظ الحجز</button>
-                <button onclick="closeManualBookingModal()" class="flex-1 bg-gray-800 text-white font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
+                <button type="button" onclick="saveManualBooking()" class="flex-1 bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-bold py-2.5 rounded-xl text-sm transition">حفظ الحجز</button>
+                <button type="button" onclick="closeManualBookingModal()" class="flex-1 bg-gray-800 text-white font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
             </div>
         </div>
     </div>
@@ -151,10 +151,10 @@
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
                 <h3 class="text-base font-bold text-[#C5A059]">اختر تاريخ الحجز المباشر</h3>
-                <button onclick="closeAdminDateModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
+                <button type="button" onclick="closeAdminDateModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
             </div>
             <input type="date" id="admin-modal-date-picker" class="w-full bg-[#141413] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:border-[#C5A059] focus:outline-none">
-            <button onclick="confirmAdminDateSelection()" class="w-full bg-[#C5A059] text-gray-900 font-bold py-3 rounded-xl text-sm transition">تأكيد التاريخ ✓</button>
+            <button type="button" onclick="confirmAdminDateSelection()" class="w-full bg-[#C5A059] text-gray-900 font-bold py-3 rounded-xl text-sm transition">تأكيد التاريخ ✓</button>
         </div>
     </div>
 
@@ -163,11 +163,11 @@
         <div class="bg-[#1a1a18] border border-[#C5A059] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center border-b border-gray-800 pb-3">
                 <h3 class="text-lg font-bold text-[#C5A059]">اختر ساعات السهرة الكروية</h3>
-                <button onclick="closeAdminTimeModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
+                <button type="button" onclick="closeAdminTimeModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
             </div>
             <p class="text-xs text-gray-400">اختر الساعة المطلوبة:</p>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 overflow-y-auto p-1 flex-grow max-h-[50vh]" id="admin-modal-slots-container"></div>
-            <button onclick="closeAdminTimeModal()" class="w-full bg-[#C5A059] text-gray-900 font-black py-3 rounded-xl text-sm transition">تم وتأكيد الاختيار ✓</button>
+            <button type="button" onclick="closeAdminTimeModal()" class="w-full bg-[#C5A059] text-gray-900 font-black py-3 rounded-xl text-sm transition">تم وتأكيد الاختيار ✓</button>
         </div>
     </div>
 
@@ -181,30 +181,40 @@
         let adminSelectedDate = '';
         let adminSelectedSlots = [];
 
-      const timeSlotsConfig = [
-    { label: "12:00 م - 01:00 م", sortHour: 12, isNextDay: false },
-    { label: "01:00 م - 02:00 م", sortHour: 13, isNextDay: false },
-    { label: "02:00 م - 03:00 م", sortHour: 14, isNextDay: false },
-    { label: "03:00 م - 04:00 م", sortHour: 15, isNextDay: false },
-    { label: "04:00 م - 05:00 م", sortHour: 16, isNextDay: false },
-    { label: "05:00 م - 06:00 م", sortHour: 17, isNextDay: false },
-    { label: "06:00 م - 07:00 م", sortHour: 18, isNextDay: false },
-    { label: "07:00 م - 08:00 م", sortHour: 19, isNextDay: false },
-    { label: "08:00 م - 09:00 م", sortHour: 20, isNextDay: false },
-    { label: "09:00 م - 10:00 م", sortHour: 21, isNextDay: false },
-    { label: "10:00 م - 11:00 م", sortHour: 22, isNextDay: false },
-    { label: "11:00 م - 12:00 ص", sortHour: 23, isNextDay: false },
-    { label: "12:00 ص - 01:00 ص", sortHour: 0, isNextDay: true },
-    { label: "01:00 ص - 02:00 ص", sortHour: 1, isNextDay: true },
-    { label: "02:00 ص - 03:00 ص", sortHour: 2, isNextDay: true },
-    { label: "03:00 ص - 04:00 ص", sortHour: 3, isNextDay: true },
-    { label: "04:00 ص - 05:00 ص", sortHour: 4, isNextDay: true },
-    { label: "05:00 ص - 06:00 ص", sortHour: 5, isNextDay: true }
-];
+        const timeSlotsConfig = [
+            { label: "12:00 م - 01:00 م", sortHour: 12, isNextDay: false },
+            { label: "01:00 م - 02:00 م", sortHour: 13, isNextDay: false },
+            { label: "02:00 م - 03:00 م", sortHour: 14, isNextDay: false },
+            { label: "03:00 م - 04:00 م", sortHour: 15, isNextDay: false },
+            { label: "04:00 م - 05:00 م", sortHour: 16, isNextDay: false },
+            { label: "05:00 م - 06:00 م", sortHour: 17, isNextDay: false },
+            { label: "06:00 م - 07:00 م", sortHour: 18, isNextDay: false },
+            { label: "07:00 م - 08:00 م", sortHour: 19, isNextDay: false },
+            { label: "08:00 م - 09:00 م", sortHour: 20, isNextDay: false },
+            { label: "09:00 م - 10:00 م", sortHour: 21, isNextDay: false },
+            { label: "10:00 م - 11:00 م", sortHour: 22, isNextDay: false },
+            { label: "11:00 م - 12:00 ص", sortHour: 23, isNextDay: false },
+            { label: "12:00 ص - 01:00 ص", sortHour: 0, isNextDay: true },
+            { label: "01:00 ص - 02:00 ص", sortHour: 1, isNextDay: true },
+            { label: "02:00 ص - 03:00 ص", sortHour: 2, isNextDay: true },
+            { label: "03:00 ص - 04:00 ص", sortHour: 3, isNextDay: true },
+            { label: "04:00 ص - 05:00 ص", sortHour: 4, isNextDay: true },
+            { label: "05:00 ص - 06:00 ص", sortHour: 5, isNextDay: true }
+        ];
+
+        function getLocalDateStr(dateObj = new Date()) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = getLocalDateStr();
             adminSelectedDate = todayStr;
-            document.getElementById('admin-modal-date-picker').value = todayStr;
+            const datePicker = document.getElementById('admin-modal-date-picker');
+            datePicker.value = todayStr;
+            datePicker.min = todayStr;
             updateAdminDateDisplay();
         });
 
@@ -259,8 +269,8 @@
                     <td class="p-3"><span class="font-bold text-[#C5A059]">${b.total}ج</span><br><span class="text-xs text-gray-400">عربون: ${b.deposit}ج</span></td>
                     <td class="p-3 flex gap-2 items-center">
                         ${statusBadge}
-                        ${b.status !== 'مؤكد' ? `<button onclick="approveBooking(${realIdx})" class="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded text-xs hover:bg-emerald-500 hover:text-white transition">تأكيد</button>` : ''}
-                        <button onclick="deleteBooking(${realIdx})" class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs hover:bg-red-500 hover:text-white transition">حذف</button>
+                        ${b.status !== 'مؤكد' ? `<button type="button" onclick="approveBooking(${realIdx})" class="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded text-xs hover:bg-emerald-500 hover:text-white transition">تأكيد</button>` : ''}
+                        <button type="button" onclick="deleteBooking(${realIdx})" class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs hover:bg-red-500 hover:text-white transition">حذف</button>
                     </td>
                 </tr>`;
             }).join('');
@@ -287,16 +297,28 @@
             updateAdminTimeDisplay();
             document.getElementById('manual-booking-modal').classList.remove('hidden');
         }
-        function closeManualBookingModal() { document.getElementById('manual-booking-modal').classList.add('hidden'); }
 
-        function openAdminDateModal() { document.getElementById('admin-date-dropdown-modal').classList.remove('hidden'); }
-        function closeAdminDateModal() { document.getElementById('admin-date-dropdown-modal').classList.add('hidden'); }
-        
+        function closeManualBookingModal() {
+            document.getElementById('manual-booking-modal').classList.add('hidden');
+        }
+
+        function openAdminDateModal() {
+            document.getElementById('admin-date-dropdown-modal').classList.remove('hidden');
+        }
+
+        function closeAdminDateModal() {
+            document.getElementById('admin-date-dropdown-modal').classList.add('hidden');
+        }
+
         function confirmAdminDateSelection() {
             const val = document.getElementById('admin-modal-date-picker').value;
-            if(!val) { alert('يرجى اختيار التاريخ'); return; }
+            const todayStr = getLocalDateStr();
+            if (!val) { alert('يرجى اختيار التاريخ'); return; }
+            if (val < todayStr) { alert('لا يمكن اختيار تاريخ سابق لليوم الحالي'); return; }
             adminSelectedDate = val;
+            adminSelectedSlots = [];
             updateAdminDateDisplay();
+            updateAdminTimeDisplay();
             closeAdminDateModal();
         }
 
@@ -305,64 +327,67 @@
             document.getElementById('admin-selected-date-display').className = 'text-xs font-bold text-[#C5A059]';
         }
 
-       function openAdminTimeModal() {
-    const container = document.getElementById('admin-modal-slots-container');
-    const courtName = document.getElementById('manual-court').value;
-    let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+        function openAdminTimeModal() {
+            const container = document.getElementById('admin-modal-slots-container');
+            const courtName = document.getElementById('manual-court').value;
+            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
 
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
-    const currentHour = now.getHours();
-    const isToday = (adminSelectedDate === todayStr);
+            const now = new Date();
+            const todayStr = getLocalDateStr(now);
+            const currentHour = now.getHours();
+            const nowMinutes = now.getMinutes();
+            const isToday = (adminSelectedDate === todayStr);
 
-    container.innerHTML = timeSlotsConfig.map(slot => {
-        let isPastTime = false;
-        if (isToday) {
-            if (currentHour >= 12) {
-                if (!slot.isNextDay && slot.sortHour < currentHour) {
-                    isPastTime = true;
+            container.innerHTML = timeSlotsConfig.map(slot => {
+                let isPastTime = false;
+                if (isToday) {
+                    const slotElapsed = (slot.sortHour < currentHour) || (slot.sortHour === currentHour && nowMinutes > 45);
+                    if (currentHour >= 12) {
+                        if (!slot.isNextDay && slotElapsed) {
+                            isPastTime = true;
+                        }
+                    } else {
+                        if (!slot.isNextDay || slotElapsed) {
+                            isPastTime = true;
+                        }
+                    }
                 }
-            } else {
-                if (!slot.isNextDay || slot.sortHour < currentHour) {
-                    isPastTime = true;
+
+                if (isPastTime) {
+                    return `
+                    <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-35 cursor-not-allowed select-none">
+                        <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                        <span class="text-[10px] text-gray-500 font-semibold mt-0.5">انتهى الوقت</span>
+                    </div>`;
                 }
-            }
+
+                let isAlreadyBooked = bookings.some(b => {
+                    if (b.courtName !== courtName) return false;
+                    if (!String(b.slots || '').includes(slot.label)) return false;
+                    if (b.day && b.day.includes(adminSelectedDate)) return true;
+                    if (b.rawDate && b.rawDate.startsWith(adminSelectedDate)) return true;
+                    return false;
+                });
+
+                if (isAlreadyBooked) {
+                    return `
+                    <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
+                        <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
+                        <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
+                    </div>`;
+                }
+
+                const isSelected = adminSelectedSlots.includes(slot.label);
+                return `
+                <button type="button" onclick="toggleAdminSlot('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
+                    <span class="text-xs font-bold">${slot.label}</span>
+                    <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
+                </button>`;
+            }).join('');
+
+            document.getElementById('admin-time-dropdown-modal').classList.remove('hidden');
         }
 
-        if (isPastTime) {
-            return `
-            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-35 cursor-not-allowed select-none">
-                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
-                <span class="text-[10px] text-gray-500 font-semibold mt-0.5">انتهى الوقت</span>
-            </div>`;
-        }
-
-        let isAlreadyBooked = bookings.some(b => {
-            if (b.courtName !== courtName) return false;
-            if (!b.slots.includes(slot.label)) return false;
-            if (b.day && b.day.includes(adminSelectedDate)) return true;
-            if (b.rawDate && b.rawDate.startsWith(adminSelectedDate)) return true;
-            return false;
-        });
-
-        if (isAlreadyBooked) {
-            return `
-            <div class="bg-[#141413] border border-gray-900 rounded-xl p-3 flex flex-col items-center justify-center opacity-40 cursor-not-allowed select-none">
-                <span class="text-xs font-bold text-gray-500 line-through">${slot.label}</span>
-                <span class="text-[10px] text-red-400 font-semibold mt-0.5">محجوز</span>
-            </div>`;
-        }
-
-        const isSelected = adminSelectedSlots.includes(slot.label);
-        return `
-        <button type="button" onclick="toggleAdminSlot('${slot.label}')" class="rounded-xl p-3 flex flex-col items-center justify-center transition border ${isSelected ? 'bg-[#C5A059] text-gray-900 border-[#C5A059] shadow-lg scale-105' : 'bg-[#141413] text-gray-200 border-gray-800 hover:border-[#C5A059] hover:bg-[#1f1f1d]'}">
-            <span class="text-xs font-bold">${slot.label}</span>
-            <span class="text-[10px] ${isSelected ? 'text-gray-900 font-bold' : 'text-emerald-400'} mt-0.5">${isSelected ? 'تم الاختيار' : 'متاح'}</span>
-        </button>`;
-    }).join('');
-
-    document.getElementById('admin-time-dropdown-modal').classList.remove('hidden');
-}
         function toggleAdminSlot(time) {
             const index = adminSelectedSlots.indexOf(time);
             if (index > -1) adminSelectedSlots.splice(index, 1);
@@ -371,7 +396,9 @@
             updateAdminTimeDisplay();
         }
 
-        function closeAdminTimeModal() { document.getElementById('admin-time-dropdown-modal').classList.add('hidden'); }
+        function closeAdminTimeModal() {
+            document.getElementById('admin-time-dropdown-modal').classList.add('hidden');
+        }
 
         function updateAdminTimeDisplay() {
             const display = document.getElementById('admin-selected-time-display');
@@ -395,6 +422,9 @@
                 return; 
             }
 
+            const [y, m, d] = adminSelectedDate.split('-').map(Number);
+            const selectedDateObj = new Date(y, m - 1, d, 12, 0, 0);
+
             let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
             bookings.push({
                 bookingId: 'DC-M-' + Math.floor(1000 + Math.random() * 9000),
@@ -410,7 +440,7 @@
                 remaining: 0, 
                 status: 'مؤكد', 
                 createdAt: new Date().toLocaleString(),
-                rawDate: new Date().toISOString()
+                rawDate: selectedDateObj.toISOString()
             });
             localStorage.setItem('dana_camp_bookings', JSON.stringify(bookings));
             closeManualBookingModal();
