@@ -310,7 +310,7 @@
                         <button type="button" onclick="navigator.clipboard.writeText('01006896895'); alert('تم نسخ بيانات إنستا بي')" class="text-xs bg-[#C5A059] text-gray-900 font-bold px-3 py-1.5 rounded-md mt-1">نسخ البيانات</button>
                     </div>
 
-                    <button type="button" onclick="confirmBooking()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl transition shadow-lg">تأكيد الحجز الآن</button>
+                    <button type="button" id="confirm-booking-btn" onclick="confirmBooking()" class="w-full bg-[#C5A059] hover:bg-[#b08d4b] text-gray-900 font-black py-3 rounded-xl transition shadow-lg">تأكيد الحجز الآن</button>
                 </div>
             </div>
         </section>
@@ -417,6 +417,7 @@
         let selectedDateStr = '';
         let selectedSlots = [];
         let countdownInterval = null;
+        let cachedBookings = [];
 
         const timeSlotsConfig = [
             { label: "12:00 م - 01:00 م", sortHour: 12, isNextDay: false },
@@ -446,7 +447,76 @@
             return `${year}-${month}-${day}`;
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        function isSupabaseConfigured() {
+            return typeof supabaseClient !== 'undefined' &&
+                SUPABASE_URL && !SUPABASE_URL.includes('YOUR_SUPABASE_URL') &&
+                SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY');
+        }
+
+        function normalizeBookingRow(row) {
+            return {
+                bookingId: row.booking_id || row.bookingId || '',
+                courtName: row.court_name || row.courtName || '',
+                day: row.day_label || row.day || '',
+                slots: row.slots || '',
+                name: row.captain_name || row.name || '',
+                phone: row.phone || '',
+                includeBall: row.include_ball || row.includeBall || 'بدون كرة',
+                paymentMethod: row.payment_method || row.paymentMethod || '',
+                paymentLabel: row.payment_label || row.paymentLabel || '',
+                total: Number(row.total || 0),
+                deposit: Number(row.deposit || 0),
+                remaining: Number(row.remaining ?? 0),
+                isWeekly: row.is_weekly || row.isWeekly || 'حجز عادي',
+                status: row.status || 'قيد المراجعة',
+                rawDate: row.raw_date || row.rawDate || ''
+            };
+        }
+
+        function toSupabasePayload(item) {
+            return {
+                booking_id: item.bookingId,
+                court_name: item.courtName,
+                day_label: item.day,
+                slots: item.slots,
+                captain_name: item.name,
+                phone: item.phone,
+                include_ball: item.includeBall,
+                payment_method: item.paymentMethod,
+                payment_label: item.paymentLabel,
+                total: item.total,
+                deposit: item.deposit,
+                remaining: item.remaining,
+                is_weekly: item.isWeekly,
+                status: item.status,
+                raw_date: item.rawDate
+            };
+        }
+
+        async function fetchAllBookings() {
+            const localBookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]').map(normalizeBookingRow);
+            if (!isSupabaseConfigured()) {
+                cachedBookings = localBookings;
+                return cachedBookings;
+            }
+            try {
+                const { data, error } = await supabaseClient
+                    .from('bookings')
+                    .select('*')
+                    .order('id', { ascending: true });
+                if (error) throw error;
+                const remoteBookings = (data || []).map(normalizeBookingRow);
+                localStorage.setItem('dana_camp_bookings', JSON.stringify(remoteBookings));
+                cachedBookings = remoteBookings;
+                return cachedBookings;
+            } catch (err) {
+                console.warn('تعذر جلب الحجوزات من Supabase، سيتم استخدام النسخة المحلية:', err.message);
+                cachedBookings = localBookings;
+                return cachedBookings;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
             const hBall = document.getElementById('header-ball');
             if (hBall) {
                 setTimeout(() => {
@@ -454,12 +524,12 @@
                     hBall.classList.add('header-resting-ball');
                 }, 3500);
             }
+            await fetchAllBookings();
             renderCourts();
         });
 
         function getCourtBookingCount(courtName) {
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
-            return bookings.filter(b => b.courtName === courtName).length + (courtName.includes('1') ? 24 : 19);
+            return cachedBookings.filter(b => b.courtName === courtName).length + (courtName.includes('1') ? 24 : 19);
         }
 
         function renderCourts() {
@@ -491,7 +561,7 @@
             }).join('');
         }
 
-        function selectCourt(id) {
+        async function selectCourt(id) {
             selectedCourt = courts.find(c => c.id === id);
             selectedSlots = [];
             document.getElementById('selected-court-title').innerText = selectedCourt.name;
@@ -505,6 +575,7 @@
             datePicker.value = todayStr;
             datePicker.min = todayStr;
 
+            await fetchAllBookings();
             updateDateDisplay();
             updateTimeDisplay();
             updateTotalPrice();
@@ -522,7 +593,7 @@
             modal.classList.remove('flex');
         }
 
-        function confirmDateSelection() {
+        async function confirmDateSelection() {
             const val = document.getElementById('modal-date-picker').value;
             const todayStr = getLocalDateStr();
             if (!val) { alert('يرجى اختيار التاريخ'); return; }
@@ -532,6 +603,7 @@
             }
             selectedDateStr = val;
             selectedSlots = [];
+            await fetchAllBookings();
             updateDateDisplay();
             updateTimeDisplay();
             updateTotalPrice();
@@ -544,10 +616,11 @@
             display.className = 'text-xs font-bold text-[#C5A059]';
         }
 
-        function openTimeDropdownModal() {
+        async function openTimeDropdownModal() {
+            await fetchAllBookings();
             const container = document.getElementById('modal-slots-container');
             const courtName = selectedCourt.name;
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+            const bookings = cachedBookings;
 
             const now = new Date();
             const todayStr = getLocalDateStr(now);
@@ -710,30 +783,34 @@
             document.getElementById('bank-box').classList.toggle('hidden', val !== 'bank');
         }
 
-        function switchTab(tab) {
+        async function switchTab(tab) {
             document.getElementById('tab-book').classList.toggle('hidden', tab !== 'book');
             document.getElementById('tab-my-bookings').classList.toggle('hidden', tab !== 'my-bookings');
             document.getElementById('btn-book').className = tab === 'book' ? 'px-4 py-2 rounded-lg text-sm font-bold transition bg-[#C5A059] text-gray-900 shadow' : 'px-4 py-2 rounded-lg text-sm font-bold transition text-gray-300 hover:text-white';
             document.getElementById('btn-my-bookings').className = tab === 'my-bookings' ? 'px-4 py-2 rounded-lg text-sm font-bold transition bg-[#C5A059] text-gray-900 shadow' : 'px-4 py-2 rounded-lg text-sm font-bold transition text-gray-300 hover:text-white';
-            if (tab === 'my-bookings') loadMyBookings();
+            if (tab === 'my-bookings') await loadMyBookings();
         }
 
-        function confirmBooking() {
+        async function confirmBooking() {
             const name = document.getElementById('user-name').value.trim();
             const phone = document.getElementById('user-phone').value.trim();
             const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const confirmBtn = document.getElementById('confirm-booking-btn');
 
             if (!name || !phone) { alert('يرجى إدخال اسم الكابتن ورقم الهاتف'); return; }
             if (selectedSlots.length === 0) { alert('يرجى اختيار ساعة واحدة على الأقل'); return; }
             if (!selectedDateStr) { alert('يرجى اختيار تاريخ الحجز'); return; }
 
+            confirmBtn.disabled = true;
+            confirmBtn.innerText = 'جاري تسجيل الحجز...';
+
             const calc = getPaymentCalculation();
             const baseBookingId = 'DC-' + Math.floor(100000 + Math.random() * 900000);
 
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
             const [y, m, d] = selectedDateStr.split('-').map(Number);
             let baseDate = new Date(y, m - 1, d, 12, 0, 0);
             const daysNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const newRows = [];
 
             for (let i = 0; i < calc.weeksCount; i++) {
                 let currentWeekDate = new Date(baseDate);
@@ -758,7 +835,7 @@
                     weekRemaining = calc.singleTotal;
                 }
 
-                bookings.push({
+                newRows.push({
                     bookingId: baseBookingId + (i > 0 ? `-W${i + 1}` : ''),
                     courtName: selectedCourt.name,
                     day: dayNameText + ' (' + dateStr + ')',
@@ -773,13 +850,31 @@
                     remaining: weekRemaining,
                     isWeekly: calc.isWeeklyRepeat ? `فريق ثابت (${calc.weeksCount} أسابيع)` : 'حجز عادي',
                     status: 'قيد المراجعة',
-                    createdAt: new Date().toLocaleString(),
                     rawDate: currentWeekDate.toISOString()
                 });
             }
 
-            localStorage.setItem('dana_camp_bookings', JSON.stringify(bookings));
+            let savedRemotely = false;
+            if (isSupabaseConfigured()) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('bookings')
+                        .insert(newRows.map(toSupabasePayload));
+                    if (error) throw error;
+                    savedRemotely = true;
+                } catch (err) {
+                    console.warn('تعذر الحفظ في Supabase، سيتم الحفظ محلياً:', err.message);
+                }
+            }
+
+            const existingLocal = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+            localStorage.setItem('dana_camp_bookings', JSON.stringify([...existingLocal, ...newRows]));
+            await fetchAllBookings();
             renderCourts();
+
+            confirmBtn.disabled = false;
+            confirmBtn.innerText = 'تأكيد الحجز الآن';
+
             showTicket({
                 bookingId: baseBookingId,
                 courtName: selectedCourt.name,
@@ -791,7 +886,8 @@
                 paidNow: calc.paidNow,
                 remaining: calc.remaining,
                 total: calc.singleTotal,
-                isWeekly: calc.isWeeklyRepeat ? `فريق ثابت (${calc.weeksCount} أسابيع متتالية)` : 'حجز عادي'
+                isWeekly: calc.isWeeklyRepeat ? `فريق ثابت (${calc.weeksCount} أسابيع متتالية)` : 'حجز عادي',
+                savedRemotely
             });
         }
 
@@ -805,6 +901,7 @@
                 <div>💳 نظام السداد: <b class="text-[#C5A059]">${data.paymentLabel}</b></div>
                 <div>💰 المطلوب تحويله الآن: <b class="text-[#C5A059]">${data.paidNow} جنيه</b></div>
                 <div>💵 المتبقي عند الحضور: <b class="text-emerald-400">${data.remaining} جنيه</b></div>
+                <div>☁️ قاعدة البيانات: <span class="${data.savedRemotely ? 'text-emerald-400' : 'text-amber-400'}">${data.savedRemotely ? 'محفوظ سحابياً' : 'محفوظ محلياً'}</span></div>
                 <div>🟢 الحالة: <span class="text-amber-400">بانتظار تأكيد الإدارة</span></div>
             `;
             const waText = `مرحباً دانه كامب، حجز جديد:%0A- رقم الحجز: ${data.bookingId}%0A- الملعب: ${data.courtName}%0A- الموعد: ${data.day} (${data.slots})%0A- النوع: ${data.isWeekly}%0A- الكابتن: ${data.name}%0A- نظام السداد: ${data.paymentLabel}%0A- المطلوب تحويله الآن: ${data.paidNow}ج%0A- المتبقي عند الحضور: ${data.remaining}ج`;
@@ -842,9 +939,10 @@
             switchTab('my-bookings');
         }
 
-        function loadMyBookings() {
+        async function loadMyBookings() {
             const container = document.getElementById('my-bookings-container');
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+            container.innerHTML = `<p class="text-gray-400 text-center py-8">جاري تحميل الحجوزات...</p>`;
+            const bookings = await fetchAllBookings();
             if (bookings.length === 0) {
                 container.innerHTML = `<p class="text-gray-500 text-center py-8">لا توجد حجوزات مسجلة حالياً.</p>`;
                 return;
@@ -875,12 +973,12 @@
             }).join('');
         }
 
-        function openMonthlyOfferModal() {
+        async function openMonthlyOfferModal() {
             const modal = document.getElementById('monthly-offer-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
 
-            let bookings = JSON.parse(localStorage.getItem('dana_camp_bookings') || '[]');
+            const bookings = await fetchAllBookings();
             let bookerCounts = {};
             bookings.forEach(b => {
                 let key = b.name + ' (' + b.phone + ')';
